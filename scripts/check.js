@@ -32,7 +32,7 @@ for (const required of [
   if (!appSource.includes(required)) throw new Error(`Perlindungan sinkronisasi hilang: ${required}`);
 }
 for (const required of [
-  'configuredStateLimitKb <= 2048 ? configuredStateLimitKb : 512',
+  'configuredStateLimitKb <= 4096 ? configuredStateLimitKb : 512',
   'requestMetadataLog', 'stateReadLimiter', 'stateWriteLimiter', 'loginLimiter', 'apiLimiter',
   "app.get('/api/state/version', requireAuth, stateReadLimiter",
   'rejectOversizedBody(STATE_JSON_LIMIT), requireAuth, ensureReady, stateWriteLimiter, parseStateJson'
