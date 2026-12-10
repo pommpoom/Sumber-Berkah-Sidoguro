@@ -3,7 +3,7 @@ const { execFileSync } = require('node:child_process');
 
 // Separate processes ensure the module-level payload limit is tested at startup.
 if (!process.env.NETLIFY_LIMIT_TEST) {
-  for (const limit of ['', '1536', '2048', '2049']) {
+  for (const limit of ['', '1536', '2048', '4096', '4097']) {
     execFileSync(process.execPath, [__filename], {
       env: { ...process.env, NETLIFY_LIMIT_TEST: '1', STATE_JSON_LIMIT_KB: limit },
       stdio: 'inherit'
@@ -63,7 +63,7 @@ async function run() {
   const jsonHeaders = { 'content-type': 'application/json' };
   const limitKb = Number(process.env.STATE_JSON_LIMIT_KB || 512);
   try {
-    if (limitKb > 2048) {
+    if (limitKb > 4096) {
       assert.equal((await invoke('/api/state')).statusCode, 503, 'out-of-range configuration must fail closed');
       assert.equal(reads.length, 0);
       console.log(`Netlify adapter: ${limitKb} KB configuration correctly rejected.`);
